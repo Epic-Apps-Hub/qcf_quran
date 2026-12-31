@@ -112,7 +112,6 @@ class QcfVerses extends StatelessWidget {
         verseEndSymbol: true,
       );
 
-
       int pageNumber = getPageNumber(surahNumber, verseNumber);
       String fontFamily = "QCF_P${pageNumber.toString().padLeft(3, '0')}";
 
@@ -130,12 +129,13 @@ class QcfVerses extends StatelessWidget {
         verseNumber,
         verseEndSymbol: false,
       );
-      if(isPageEnd){
-        verseTextWithoutNumber = verseTextWithoutNumber+"\n";
+      if (isPageEnd) {
+        verseTextWithoutNumber = '$verseTextWithoutNumber\n';
       }
 
       // Remove leading newline for the first verse in the range
-      if (verseNumber == firstVerse && verseTextWithoutNumber.startsWith("\n")) {
+      if (verseNumber == firstVerse &&
+          verseTextWithoutNumber.startsWith("\n")) {
         verseTextWithoutNumber = verseTextWithoutNumber.replaceFirst("\n", "");
       }
 

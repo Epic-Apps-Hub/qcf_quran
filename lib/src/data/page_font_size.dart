@@ -1,30 +1,22 @@
-//get fONTSIZE For the pages that have different sizes
+import 'package:flutter/widgets.dart';
 
-import 'package:flutter/material.dart';
-
-double getFontSize(int index, context,) {
-  // if (getDeviceType(context) == DeviceType.large) {
-  //     return 33;
-  //   }  else if (getDeviceType(context) == DeviceType.small) {
-  //     return 20;
-  //   }else
-  if( MediaQuery.of(context).orientation != Orientation.portrait){
-    return 35;
-  }
- else if (getScreenType(context) == ScreenType.large) {
-      return 15;
-    } else if (getScreenType(context) == ScreenType.small) {
-      return 20;
-    }else
+/// Returns the canonical portrait Madinah Mushaf reference font size for
+/// 1-based page [index] (`1..604`), independent of viewport width or
+/// orientation. Used by `QcfPage(autoFit: true)` before scaling via [FittedBox].
+double getPageReferenceFontSize(int index) {
   if (index == 1 || index == 2) {
     return 25;
   } else if (index >= 550) {
     return 22;
   } else if (index == 145 || index == 585) {
     return 22.7;
-  } else if (        index == 566||
-    index == 565 ||
-index == 532 || index == 533 || index == 523||index==577||index==535) {
+  } else if (index == 566 ||
+      index == 565 ||
+      index == 532 ||
+      index == 533 ||
+      index == 523 ||
+      index == 577 ||
+      index == 535) {
     return 22.5;
   } else if (index == 116 || index == 156) {
     return 23.4;
@@ -37,8 +29,6 @@ index == 532 || index == 533 || index == 523||index==577||index==535) {
       index == 409 ||
       index == 435 ||
       index == 444 ||
-
-      // index == 447 ||
       index == 448 ||
       index == 527 ||
       index == 535 ||
@@ -73,16 +63,29 @@ index == 532 || index == 533 || index == 523||index==577||index==535) {
       index == 446 ||
       index == 447) {
     return 22.8;
-  }else
-    return 23; // default
- {   //33 ipad
-//23.2default
-// 20 small devices
+  } else {
+    return 23;
   }
 }
 
+/// Returns the calibrated base QCF font size for 1-based page [index] (`1..604`)
+/// based on screen orientation and [ScreenType].
+double getFontSize(int index, BuildContext context) {
+  if (MediaQuery.of(context).orientation != Orientation.portrait) {
+    return 35;
+  } else if (getScreenType(context) == ScreenType.large) {
+    return 15;
+  } else if (getScreenType(context) == ScreenType.small) {
+    return 20;
+  }
+  return getPageReferenceFontSize(index);
+}
+
+/// Device width category used for responsive Mushaf font sizing.
 enum ScreenType { small, medium, large }
 
+/// Classifies the current viewport width into [ScreenType.small],
+/// [ScreenType.medium], or [ScreenType.large].
 ScreenType getScreenType(BuildContext context) {
   final double screenWidth = MediaQuery.of(context).size.width;
 

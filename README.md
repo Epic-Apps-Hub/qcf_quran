@@ -2,7 +2,6 @@
 
 [![Pub Version](https://img.shields.io/pub/v/qcf_quran)](https://pub.dev/packages/qcf_quran)
 [![License](https://img.shields.io/github/license/m4hmoud-atef/qcf_quran)](https://github.com/m4hmoud-atef/qcf_quran/blob/main/LICENSE)
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support-yellow.svg)](https://buymeacoffee.com/m4hmoudd)
 
 [English] | [العربية](https://github.com/m4hmoud-atef/qcf_quran/blob/main/README.ar.md)
 
@@ -14,6 +13,8 @@
 **High-fidelity Quran Mushaf rendering in Flutter.**
 
 `qcf_quran` bundles **604 page-specific QCF fonts** to ensure every page looks exactly like the printed Madani Mushaf, with correct ligatures, verse endings, and scaling.
+
+> **Looking for Color-Coded Tajweed?** Check out our official 1-line drop-in sister package **[`qcf_quran_tajweed`](https://pub.dev/packages/qcf_quran_tajweed)** — 604 offline QCF v4 Tajweed fonts with Light/Dark/Sepia/Custom CPAL palettes and a 6-language Tajweed guide!
 
 > **Note**: This package includes ~600 font files (one for each page), which increases the package size but guarantees 100% accurate rendering without internet dependency.
 
@@ -34,7 +35,6 @@
   - [Custom Builders](#custom-builders)
   - [State Management](#state-management)
 - [Technical Details](#-technical-details-qcf-fonts)
-- [Support](#-support)
 
 ---
 
@@ -318,14 +318,6 @@ PageView.builder(
 - **Glyphs**: Verse numbers and symbols are handled via the `QCF_BSML` family.
 - **Logic**: `QcfVerse` automatically resolves the correct font family for the requested page number.
 - **Normalization**: Helper functions `normalise()` and `removeDiacritics()` are available for search implementation.
-
----
-
-## ❤️ Support
-
-If you find this package useful, consider buying me a coffee!
-
-<a href="https://buymeacoffee.com/m4hmoudd" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
 ---
 

@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 /// Comprehensive theme configuration for QCF Quran widgets.
@@ -235,7 +236,8 @@ class QcfThemeData {
     Widget Function(int surahNumber)? customHeaderBuilder,
     double? headerBorderRadius,
     Widget Function(int surahNumber)? basmalaBuilder,
-    InlineSpan Function(int surah, int verse, String verseNumber)? verseNumberBuilder,
+    InlineSpan Function(int surah, int verse, String verseNumber)?
+    verseNumberBuilder,
   }) {
     return QcfThemeData(
       verseTextColor: verseTextColor ?? this.verseTextColor,
@@ -281,7 +283,8 @@ class QcfThemeData {
   /// Custom builder for verse numbers.
   /// If provided, replaces the default verse number text style.
   /// Must return an [InlineSpan] because it's rendered inside a Text.rich.
-  final InlineSpan Function(int surah, int verse, String verseNumber)? verseNumberBuilder;
+  final InlineSpan Function(int surah, int verse, String verseNumber)?
+  verseNumberBuilder;
   factory QcfThemeData.dark() {
     return const QcfThemeData(
       verseTextColor: Color(0xFFE0E0E0),
@@ -290,6 +293,14 @@ class QcfThemeData {
       headerTextColor: Color(0xFFE0E0E0),
       pageBackgroundColor: Color(0xFF1E1E1E),
     );
+  }
+
+  /// Creates either [QcfThemeData.dark] or default light theme matching
+  /// Flutter [brightness].
+  factory QcfThemeData.fromBrightness(Brightness brightness) {
+    return brightness == Brightness.dark
+        ? QcfThemeData.dark()
+        : const QcfThemeData();
   }
 
   /// Creates a sepia/vintage theme preset.

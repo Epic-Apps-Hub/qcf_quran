@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:qcf_quran/qcf_quran.dart';
 
 /// A horizontally swipeable Quran mushaf using internal QCF fonts.
@@ -60,6 +60,12 @@ class PageviewQuran extends StatefulWidget {
   /// Custom scroll physics for the PageView (e.g., BouncingScrollPhysics, ClampingScrollPhysics).
   final ScrollPhysics? physics;
 
+  /// Whether to enable automatic viewport scaling (`FittedBox`) on each
+  /// [QcfPage] instead of relying on `flutter_screenutil` (`sp` / `h`).
+  ///
+  /// Defaults to `false` to preserve classic `sp` / `h` layout.
+  final bool autoFit;
+
   const PageviewQuran({
     super.key,
     this.initialPageNumber = 1,
@@ -78,6 +84,7 @@ class PageviewQuran extends StatefulWidget {
     this.onLongPressDown,
     this.onTap,
     this.physics,
+    this.autoFit = false,
   }) : assert(initialPageNumber >= 1 && initialPageNumber <= totalPagesCount);
 
   @override
@@ -121,23 +128,25 @@ class _PageviewQuranState extends State<PageviewQuran> {
           controller: _controller,
           reverse: false, // right-to-left paging order
           itemCount: totalPagesCount,
-          onPageChanged: (index) =>
-              widget.onPageChanged?.call(index + 1), // 1-based
+          onPageChanged:
+              (index) => widget.onPageChanged?.call(index + 1), // 1-based
           itemBuilder: (context, index) {
             final pageNumber = index + 1; // 1-based page
-            return QcfPage(
-              pageNumber: pageNumber,
-              fontSize: widget.fontSize,
-              // textColor: widget.textColor, // Deprecated and unused in modern renderer
-              verseBackgroundColor: widget.verseBackgroundColor,
-              onLongPress: widget.onLongPress,
-              onLongPressUp: widget.onLongPressUp,
-              onLongPressCancel: widget.onLongPressCancel,
-              onLongPressDown: widget.onLongPressDown,
-              onTap: widget.onTap,
-              sp: widget.sp,
-              h: widget.h,
-              theme: effectiveTheme,
+            return RepaintBoundary(
+              child: QcfPage(
+                pageNumber: pageNumber,
+                fontSize: widget.fontSize,
+                verseBackgroundColor: widget.verseBackgroundColor,
+                onLongPress: widget.onLongPress,
+                onLongPressUp: widget.onLongPressUp,
+                onLongPressCancel: widget.onLongPressCancel,
+                onLongPressDown: widget.onLongPressDown,
+                onTap: widget.onTap,
+                sp: widget.sp,
+                h: widget.h,
+                theme: effectiveTheme,
+                autoFit: widget.autoFit,
+              ),
             );
           },
         ),

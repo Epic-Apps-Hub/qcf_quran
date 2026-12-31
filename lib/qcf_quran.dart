@@ -7,7 +7,8 @@
 ///   - `PageviewQuran` to render a swipeable mushaf (604 pages, RTL)
 /// - Data helpers: page, surah, juz mappings and Quran text
 /// - Utility functions: arabic numerals, normalization, simple search
-///
+library;
+
 import 'src/data/page_data.dart';
 import 'src/data/juzs.dart';
 import 'src/data/suwar.dart';
@@ -18,6 +19,7 @@ export 'src/data/page_font_size.dart';
 export 'src/helpers/convert_to_arabic_number.dart';
 export 'src/quran_pageview.dart';
 export 'src/header_widget.dart';
+export 'src/qcf_controller.dart';
 export 'src/qcf_page.dart';
 export 'src/qcf_theme_data.dart';
 export 'src/helpers/surah_font_helper.dart';
@@ -266,11 +268,12 @@ Map searchWords(String words) {
     if (i['text_normal'].toString().toLowerCase().contains(
       words.toLowerCase(),
     )) {
-      if (result.length < 50)
+      if (result.length < 50) {
         result.add({
           "suraNumber": i["surah_number"],
           "verseNumber": i["verse_number"],
         });
+      }
 
       // print(i['content']);
       // result.add({"surah": i["surah_number"], "verse": i["verse_number"]});
@@ -280,11 +283,12 @@ Map searchWords(String words) {
   if (result.isEmpty) {
     for (var i in quranText) {
       if (i['content'].toString().toLowerCase().contains(words.toLowerCase())) {
-        if (result.length < 50)
+        if (result.length < 50) {
           result.add({
             "suraNumber": i["surah_number"],
             "verseNumber": i["verse_number"],
           });
+        }
 
         // print(i['content']);
         // result.add({"surah": i["surah_number"], "verse": i["verse_number"]});

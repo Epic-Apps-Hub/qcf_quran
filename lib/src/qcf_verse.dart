@@ -63,7 +63,7 @@ class _QcfVerseState extends State<QcfVerse> {
           widget.surahNumber,
           widget.verseNumber,
         ) ??
-        (widget.backgroundColor.alpha > 0 ? widget.backgroundColor : null);
+        (widget.backgroundColor.a > 0 ? widget.backgroundColor : null);
 
     final String fontFamily = "QCF_P${pageNumber.toString().padLeft(3, '0')}";
     final double effectiveFontSize =

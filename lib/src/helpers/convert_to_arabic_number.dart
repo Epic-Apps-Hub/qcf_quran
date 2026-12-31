@@ -1,15 +1,12 @@
-import 'package:flutter/material.dart';
-String convertToArabicNumber(String number) {
-  // print(number);
-  String res = '';
+import 'package:flutter/widgets.dart';
 
-  final arabics = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  for (var element in number.characters) {
+/// Converts Western ASCII digits (`0-9`) in [number] to Arabic-Indic digits
+/// (`٠-٩`).
+String convertToArabicNumber(String number) {
+  String res = '';
+  const arabics = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+  for (final element in number.characters) {
     res += arabics[int.parse(element)];
   }
-
   return res;
 }
-
-
-

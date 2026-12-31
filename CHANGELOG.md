@@ -1,3 +1,12 @@
+## 0.1.0
+
+- Feat: Add toggleable `autoFit` mode on `QcfPage` and `PageviewQuran` (`autoFit: true` scales cleanly via `FittedBox` without `flutter_screenutil`; `autoFit: false` default preserves classic `sp`/`h` behavior).
+- Feat: Add optional `QcfController` (`ChangeNotifier`) for 1-based page/Surah/verse navigation, theme switching, and verse selection highlights.
+- Feat: Add `QcfThemeData.fromBrightness(Brightness)` and automatic dark-mode filigree inversion / sepia multiply blending in `HeaderWidget`.
+- Fix: Properly dispose `GestureRecognizer` instances in `QcfPage` and wrap `PageviewQuran` pages in `RepaintBoundary`.
+- Fix: Normalize `pubspec.yaml` font asset paths to POSIX forward slashes, keep `LICENSE` as pure OSI MIT (moved font notice to `FONT_LICENSE.md`), and resolve Flutter 3.47+ `material.dart` deprecation infos for full pub.dev score.
+- Docs: Add AI-ready docs (`llms.txt`, `AGENTS.md`) and cross-link to the Tajweed sister package `qcf_quran_tajweed`.
+
 ## 0.0.5
 
 - Feat: Update Surah font and adjust alignments.

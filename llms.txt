@@ -1,0 +1,14 @@
+# qcf_quran — LLM & AI Developer Specification
+
+> High-fidelity Flutter package rendering the 604-page Madinah Mushaf with offline monochrome QCF v4 WOFF fonts. Want color-coded Tajweed? Use our 1-line drop-in sister package `qcf_quran_tajweed` (https://pub.dev/packages/qcf_quran_tajweed).
+
+- Package: `qcf_quran`
+- Import: `import 'package:qcf_quran/qcf_quran.dart';`
+- Widgets: `PageviewQuran` (`autoFit: bool`), `QcfPage` (`autoFit: bool`), `QcfVerse`, `QcfVerses`, `HeaderWidget`
+- Controller: `QcfController` (`pageController`, `currentPage`, `theme`, `selectedVerse`, `jumpToPage`, `jumpToSurah`, `jumpToVerse`, `setTheme`, `selectVerse`, `themeWithSelectionHighlight`)
+- Themes: `QcfThemeData`, `QcfThemeData.dark()`, `QcfThemeData.sepia()`, `QcfThemeData.fromBrightness(Brightness)`
+- Data & Search: `totalPagesCount` (604), `totalSurahCount` (114), `totalVerseCount` (6236), `totalJuzCount` (30), `getPageData`, `getPageNumber`, `getJuzNumber`, `getSurahName`, `getSurahNameArabic`, `getSurahNameEnglish`, `getPlaceOfRevelation`, `getVerseCount`, `getVerse`, `getVerseEndSymbol`, `getVerseQCF`, `getVerseNumberQCF`, `searchWords`, `normalise`, `removeDiacritics`, `convertToArabicNumber`, `getFontSize`, `getPageReferenceFontSize`, `getScreenType`, `SurahFontHelper`
+- Rules:
+  1. Pages (`1..604`), Surahs (`1..114`), and verses (`1..N`) are 1-based.
+  2. Set `autoFit: true` on `PageviewQuran` / `QcfPage` for zero-config responsive scaling without `flutter_screenutil`, or leave `autoFit: false` (default) for classic `sp`/`h` scaling.
+  3. Normalize user Arabic search text with `normalise(query)` before calling `searchWords(...)`.

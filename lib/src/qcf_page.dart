@@ -1,16 +1,14 @@
 import 'package:flutter/gestures.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:qcf_quran/qcf_quran.dart';
-import 'package:qcf_quran/src/header_widget.dart';
-// ignore: implementation_imports
-import 'package:qcf_quran/src/data/page_font_size.dart';
 
-/// A widget that renders a single page of the Quran.
+/// A widget that renders a single page of the Quran (`1..604`).
 ///
 /// Use this if you want to build your own [PageView] or layout
 /// and need granular control over each page's state and rendering.
-class QcfPage extends StatelessWidget {
-  /// The 1-based page number (1..604).
+class QcfPage extends StatefulWidget {
+  /// The 1-based page number (`1..604`).
   final int pageNumber;
 
   /// Theme configuration for styling the page.
@@ -19,12 +17,10 @@ class QcfPage extends StatelessWidget {
   /// Optional font size override.
   final double? fontSize;
 
-  /// Scaling factor for screen width/pixel density (default 1.0).
-  /// Used for responsive sizing of fonts and layout.
+  /// Scaling factor for screen width/pixel density (default `1.0`).
   final double sp;
 
-  /// Scaling factor for screen height (default 1.0).
-  /// Used for responsive vertical spacing.
+  /// Scaling factor for screen height (default `1.0`).
   final double h;
 
   /// Callback when a verse is long-pressed.
@@ -45,13 +41,17 @@ class QcfPage extends StatelessWidget {
   onLongPressDown;
 
   /// Callback when a verse is tapped.
-  /// Note: If [onTap] is provided, it takes precedence over [onLongPress] for the gesture recognizer
-  /// if both are active on the same text span (TextSpan supports only one recognizer).
   final void Function(int surahNumber, int verseNumber)? onTap;
 
   /// Optional callback to customize verse background color dynamically.
-  /// This takes precedence over [theme.verseBackgroundColor] if provided.
   final Color? Function(int surahNumber, int verseNumber)? verseBackgroundColor;
+
+  /// Whether to automatically fit the full Madinah Mushaf page inside the
+  /// available viewport using [LayoutBuilder] and [FittedBox] without requiring
+  /// `flutter_screenutil` (`sp` / `h`).
+  ///
+  /// Defaults to `false` to preserve classic `sp` / `h` layout.
+  final bool autoFit;
 
   const QcfPage({
     super.key,
@@ -66,29 +66,58 @@ class QcfPage extends StatelessWidget {
     this.onLongPressDown,
     this.onTap,
     this.verseBackgroundColor,
+    this.autoFit = false,
   });
 
   @override
+  State<QcfPage> createState() => _QcfPageState();
+}
+
+class _QcfPageState extends State<QcfPage> {
+  final List<GestureRecognizer> _recognizers = <GestureRecognizer>[];
+
+  @override
+  void dispose() {
+    _disposeRecognizers();
+    super.dispose();
+  }
+
+  void _disposeRecognizers() {
+    for (final r in _recognizers) {
+      r.dispose();
+    }
+    _recognizers.clear();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    // Validate page number
-    if (pageNumber < 1 || pageNumber > 604) {
-      return Center(child: Text('Invalid page number: $pageNumber'));
+    _disposeRecognizers();
+
+    if (widget.pageNumber < 1 || widget.pageNumber > 604) {
+      return Center(child: Text('Invalid page number: ${widget.pageNumber}'));
     }
 
-    final ranges = getPageData(pageNumber);
-    final pageFont = "QCF_P${pageNumber.toString().padLeft(3, '0')}";
-    // Note: User preferred multiplication logic for scaling
-    final baseFontSize = getFontSize(pageNumber, context) * sp;
+    final theme = widget.theme;
+    final isAutoFit = widget.autoFit;
+    final ranges = getPageData(widget.pageNumber);
+    final pageFont = "QCF_P${widget.pageNumber.toString().padLeft(3, '0')}";
+    final baseFontSize =
+        widget.fontSize ??
+        theme.fontSize ??
+        (isAutoFit
+            ? getPageReferenceFontSize(widget.pageNumber)
+            : getFontSize(widget.pageNumber, context) * widget.sp);
     final screenSize = MediaQuery.of(context).size;
     final isPortrait =
         MediaQuery.of(context).orientation == Orientation.portrait;
 
     final verseSpans = <InlineSpan>[];
-    if (pageNumber == 2 || pageNumber == 1) {
+    if (!isAutoFit && (widget.pageNumber == 2 || widget.pageNumber == 1)) {
       verseSpans.add(
         WidgetSpan(child: SizedBox(height: screenSize.height * .175)),
       );
     }
+
     for (final r in ranges) {
       final surah = int.parse(r['surah'].toString());
       final start = int.parse(r['start'].toString());
@@ -98,11 +127,18 @@ class QcfPage extends StatelessWidget {
         if (v == start && v == 1) {
           if (theme.showHeader) {
             verseSpans.add(
-              WidgetSpan(child: HeaderWidget(suraNumber: surah, theme: theme)),
+              WidgetSpan(
+                child: HeaderWidget(
+                  suraNumber: surah,
+                  theme: theme,
+                  useReferenceSize: isAutoFit,
+                ),
+              ),
             );
           }
-          if (theme.showBasmala && pageNumber != 1 && pageNumber != 187) {
-            // Check for custom Basmala builder
+          if (theme.showBasmala &&
+              widget.pageNumber != 1 &&
+              widget.pageNumber != 187) {
             if (theme.basmalaBuilder != null) {
               verseSpans.add(
                 WidgetSpan(
@@ -110,9 +146,6 @@ class QcfPage extends StatelessWidget {
                   alignment: PlaceholderAlignment.middle,
                 ),
               );
-              // Add a newline after custom builder to maintain layout flow if needed
-              // or let the builder handle it. Usually basmala is a block.
-              // We'll add a newline ensuring separation.
               verseSpans.add(const TextSpan(text: "\n"));
             } else {
               verseSpans.add(
@@ -122,9 +155,11 @@ class QcfPage extends StatelessWidget {
                     fontFamily: "QCF_P001",
                     package: 'qcf_quran',
                     fontSize:
-                        getScreenType(context) == ScreenType.large
-                            ? theme.basmalaFontSizeLarge * sp
-                            : theme.basmalaFontSizeSmall * sp,
+                        isAutoFit
+                            ? theme.basmalaFontSizeSmall
+                            : getScreenType(context) == ScreenType.large
+                            ? theme.basmalaFontSizeLarge * widget.sp
+                            : theme.basmalaFontSizeSmall * widget.sp,
                     color: theme.basmalaColor,
                   ),
                 ),
@@ -133,30 +168,37 @@ class QcfPage extends StatelessWidget {
           }
         }
 
-        // Gesture Handling
         GestureRecognizer? recognizer;
-        if (onTap != null) {
+        if (widget.onTap != null) {
           recognizer =
-              TapGestureRecognizer()..onTap = () => onTap?.call(surah, v);
-        } else if (onLongPress != null ||
-            onLongPressDown != null ||
-            onLongPressUp != null) {
+              TapGestureRecognizer()
+                ..onTap = () => widget.onTap?.call(surah, v);
+          _recognizers.add(recognizer);
+        } else if (widget.onLongPress != null ||
+            widget.onLongPressDown != null ||
+            widget.onLongPressUp != null ||
+            widget.onLongPressCancel != null) {
           final longPressRecognizer = LongPressGestureRecognizer();
-          longPressRecognizer.onLongPress = () => onLongPress?.call(surah, v);
-          longPressRecognizer.onLongPressStart =
-              (d) => onLongPressDown?.call(surah, v, d);
-          longPressRecognizer.onLongPressUp =
-              () => onLongPressUp?.call(surah, v);
-          longPressRecognizer.onLongPressEnd =
-              (d) => onLongPressCancel?.call(surah, v);
+          longPressRecognizer.onLongPress = () {
+            widget.onLongPress?.call(surah, v);
+          };
+          longPressRecognizer.onLongPressStart = (d) {
+            widget.onLongPressDown?.call(surah, v, d);
+          };
+          longPressRecognizer.onLongPressUp = () {
+            widget.onLongPressUp?.call(surah, v);
+          };
+          longPressRecognizer.onLongPressEnd = (d) {
+            widget.onLongPressCancel?.call(surah, v);
+          };
           recognizer = longPressRecognizer;
+          _recognizers.add(recognizer);
         }
 
         final verseBgColor =
             theme.verseBackgroundColor?.call(surah, v) ??
-            verseBackgroundColor?.call(surah, v);
+            widget.verseBackgroundColor?.call(surah, v);
 
-        // Verse Number Logic
         InlineSpan verseNumberSpan;
         if (theme.verseNumberBuilder != null) {
           verseNumberSpan = theme.verseNumberBuilder!(
@@ -171,14 +213,15 @@ class QcfPage extends StatelessWidget {
               fontFamily: pageFont,
               package: 'qcf_quran',
               color: theme.verseNumberColor,
-              height: theme.verseNumberHeight * h,
+              height:
+                  isAutoFit
+                      ? theme.verseNumberHeight
+                      : theme.verseNumberHeight * widget.h,
               backgroundColor: theme.verseNumberBackgroundColor ?? verseBgColor,
             ),
           );
         }
 
-        // Check if the original string had a trailing newline so we can append it
-        // after the colored glyph span without it affecting the background color box.
         final String fullVerseText = getVerseQCF(
           surah,
           v,
@@ -188,12 +231,10 @@ class QcfPage extends StatelessWidget {
 
         String textWithoutSymbol = getVerseQCF(surah, v, verseEndSymbol: false);
 
-        // Remove leading newline for the first verse in the range
         if (v == ranges[0]['start'] && textWithoutSymbol.startsWith("\n")) {
           textWithoutSymbol = textWithoutSymbol.replaceFirst("\n", "");
         }
 
-        // Add thin space after first character if verse starts a page/range
         if (v == ranges[0]['start'] && textWithoutSymbol.length > 1) {
           textWithoutSymbol =
               "${textWithoutSymbol.substring(0, 1)}\u200A${textWithoutSymbol.substring(1)}";
@@ -214,6 +255,47 @@ class QcfPage extends StatelessWidget {
           ),
         );
       }
+    }
+
+    if (isAutoFit) {
+      const double designWidth = 392.73;
+      return LayoutBuilder(
+        builder: (context, constraints) {
+          return Container(
+            color: theme.pageBackgroundColor,
+            padding: EdgeInsets.symmetric(
+              horizontal: theme.horizontalPadding,
+              vertical: theme.verticalPadding,
+            ),
+            alignment: Alignment.center,
+            child: FittedBox(
+              fit: BoxFit.contain,
+              alignment: Alignment.center,
+              child: SizedBox(
+                width: designWidth,
+                child: Text.rich(
+                  TextSpan(children: verseSpans),
+                  locale: const Locale("ar"),
+                  textAlign: TextAlign.center,
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    fontFamily: pageFont,
+                    package: 'qcf_quran',
+                    fontSize: baseFontSize,
+                    color: theme.verseTextColor,
+                    height:
+                        (widget.pageNumber == 1 || widget.pageNumber == 2)
+                            ? 2.2
+                            : theme.verseHeight,
+                    letterSpacing: theme.letterSpacing,
+                    wordSpacing: theme.wordSpacing,
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      );
     }
 
     return Stack(
@@ -241,20 +323,18 @@ class QcfPage extends StatelessWidget {
                           fontSize:
                               isPortrait
                                   ? baseFontSize
-                                  : (pageNumber == 1 || pageNumber == 2)
-                                  ? 20 * sp
-                                  : baseFontSize - (17 * sp),
+                                  : (widget.pageNumber == 1 ||
+                                      widget.pageNumber == 2)
+                                  ? 20 * widget.sp
+                                  : baseFontSize - (17 * widget.sp),
                           color: theme.verseTextColor,
                           height:
                               isPortrait
-                                  ? (pageNumber == 1 || pageNumber == 2)
-                                      ? 2.2 * h
-                                      : theme.verseHeight * h
-                                  : (pageNumber == 1 || pageNumber == 2)
-                                  ? 4 *
-                                      h // simplified based on user's manual edit evaluation
-                                  : 4 *
-                                      h, // simplified based on user's manual edit evaluation
+                                  ? (widget.pageNumber == 1 ||
+                                          widget.pageNumber == 2)
+                                      ? 2.2 * widget.h
+                                      : theme.verseHeight * widget.h
+                                  : 4 * widget.h,
                           letterSpacing: theme.letterSpacing,
                           wordSpacing: theme.wordSpacing,
                         ),
