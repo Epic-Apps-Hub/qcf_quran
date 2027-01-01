@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:qcf_quran/qcf_quran.dart';
@@ -12,7 +13,7 @@ class QcfVersesExamplePage extends StatefulWidget {
 
 class _QcfVersesExamplePageState extends State<QcfVersesExamplePage> {
   int selectedTheme = 0;
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -103,9 +104,10 @@ class _QcfVersesExamplePageState extends State<QcfVersesExamplePage> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: selectedTheme == 1
-                          ? Colors.grey[900]
-                          : selectedTheme == 2
+                      color:
+                          selectedTheme == 1
+                              ? Colors.grey[900]
+                              : selectedTheme == 2
                               ? const Color(0xFFF4ECD8)
                               : Colors.white,
                       borderRadius: BorderRadius.circular(12),
@@ -116,9 +118,10 @@ class _QcfVersesExamplePageState extends State<QcfVersesExamplePage> {
                       lastVerse: 4,
                       sp: 1.2.sp,
                       h: 1.h,
-                      theme: selectedTheme == 1
-                          ? QcfThemeData.dark()
-                          : selectedTheme == 2
+                      theme:
+                          selectedTheme == 1
+                              ? QcfThemeData.dark()
+                              : selectedTheme == 2
                               ? QcfThemeData.sepia()
                               : const QcfThemeData(),
                     ),
@@ -139,7 +142,7 @@ class _QcfVersesExamplePageState extends State<QcfVersesExamplePage> {
                 lastVerse: 6,
                 sp: 1.2.sp,
                 h: 1.h,
-                verseNumberFormatter: (num) => '($num)',
+                verseNumberFormatter: (n) => '($n)',
               ),
             ),
 
@@ -190,7 +193,10 @@ class _QcfVersesExamplePageState extends State<QcfVersesExamplePage> {
                     RichText(
                       text: SurahFontHelper.formatSurahText(
                         'surah001 surah002 surah114',
-                        style: const TextStyle(fontSize: 40, color: Colors.blue),
+                        style: const TextStyle(
+                          fontSize: 40,
+                          color: Colors.blue,
+                        ),
                         package: 'qcf_quran',
                       ),
                     ),
@@ -232,10 +238,7 @@ class _QcfVersesExamplePageState extends State<QcfVersesExamplePage> {
                   const SizedBox(height: 4),
                   Text(
                     description,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey[600],
-                    ),
+                    style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                   ),
                 ],
               ],

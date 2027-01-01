@@ -1,146 +1,96 @@
-# qcf_quran
-
-[English](https://github.com/m4hmoud-atef/qcf_quran/blob/main/README.md) | العربية
 <p align="center">
-  <img src="https://raw.githubusercontent.com/m4hmoud-atef/qcf_quran/main/assets/Screenshot_1756290211.png" alt="عرض صفحة المصحف" width="48%">
-  <img src="https://raw.githubusercontent.com/m4hmoud-atef/qcf_quran/main/assets/Screenshot_1756290218.png" alt="البحث وعرض الآية" width="48%">
+  <img src="https://raw.githubusercontent.com/m4hmoud-atef/qcf_quran/main/assets/branding/banner.jpg" alt="qcf_quran — 604 خطوط QCF لمصحف المدينة بدون إنترنت لـ Flutter" width="100%">
 </p>
 
-عرض مصحف عالي الدقة في Flutter باستخدام مجموعة خطوط QCF (Quranic Computer Font). تتضمن الحزمة خطوطًا لكل صفحة (604 صفحة) مع أدوات تساعدك على:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/m4hmoud-atef/qcf_quran/main/assets/branding/logo.jpg" alt="شعار qcf_quran" width="84" style="border-radius: 18px;">
+</p>
 
-- عرض المصحف كاملًا مع التمرير بين الصفحات من اليمين إلى اليسار.
-- عرض آية واحدة بخط الصفحة الصحيح مع رمز نهاية الآية.
-- الاستعلام عن البيانات مثل أرقام الصفحات وأسماء السور/الأجزاء وعدد الآيات والبحث في النص العربي.
+<h1 align="center">qcf_quran</h1>
 
-ملاحظة: تحتوي الحزمة على 604 ملف خط منفصل (لكل صفحة)، لذلك فإن حجم الحزمة كبير نسبيًا بسبب تضمين هذه الخطوط.
+<p align="center">
+  <a href="https://github.com/m4hmoud-atef/qcf_quran/blob/main/README.md">English</a> | <strong>العربية</strong> | <a href="doc/AI_PROMPTS.md">برومبتات الذكاء الاصطناعي</a> | <a href="doc/COOKBOOK.md">دليل الوصفات</a> | <a href="llms.txt"><code>llms.txt</code></a>
+</p>
 
-## المزايا
+**عرض المصحف الشريف بدقة مصحف المدينة المنورة في Flutter باستخدام 604 خطوط QCF v4 مدمجة بالكامل بدون إنترنت.**
 
-- مصحف مطابق للصفحات الأصلية باستخدام خطوط QCF الداخلية (604 صفحة)
-- `PageviewQuran`: صفحات أفقية قابلة للتمرير RTL وتطبيق الخط المناسب لكل صفحة تلقائيًا
-- `QcfVerse`: عرض آية واحدة بالخط الصحيح ورقم الآية
-- أدوات وبيانات:
-  - البحث `searchWords(…)`
-  - الأسماء: أسماء السور بالعربية والإنجليزية
-  - التهيئة النصية: `normalise(…)` و `removeDiacritics(…)`
+> **هل تريد عرض القرآن بأحكام التجويد الملونة؟** جرّب الحزمة الشقيقة الرسمية **[`qcf_quran_tajweed`](https://pub.dev/packages/qcf_quran_tajweed)** — متوافقة 100% مع `qcf_quran` بسطر واحد فقط، مع دعم الوضع الليلي والسيبيا ودليل التجويد بـ 6 لغات!
 
-## البدء السريع
+---
 
-1) أضف الاعتماد إلى `pubspec.yaml` في تطبيقك:
+## المميزات الرئيسية
+
+- **دقة مطابقة لمصحف المدينة (604 صفحات)**: خطوط QCF v4 مدمجة بالكامل بدون الحاجة للإنترنت.
+- **وضع الملاءمة التلقائية (`autoFit`) القابل للتبديل**: فعّل `autoFit: true` لملاءمة الصفحة تلقائياً على أي هاتف أو تابلت أو سطح مكتب بدون `flutter_screenutil`، أو أبقِ الوضع الافتراضي (`autoFit: false`) للتوافق الكامل مع `sp` و `h`.
+- **متحكم التنقل والتظليل (`QcfController`)**: التنقل المباشر بالصفحة أو السورة أو الآية مع تظليل الآية المختارة وتبديل السمة.
+- **دعم الوضع الليلي والسيبيا**: يتكيف إطار اسم السورة (`HeaderWidget`) تلقائياً في الوضع الليلي والسيبيا بدون أي إعداد إضافي.
+- **دوال بيانات وبحث شاملة**: أسماء السور، الأجزاء، الصفحات، تطبيع النص العربي (`normalise`)، والبحث الفوري (`searchWords`).
+
+---
+
+## التثبيت
 
 ```yaml
 dependencies:
-  qcf_quran: ^0.0.2
+  qcf_quran: ^0.1.0
 ```
 
-2) الحزمة تتضمن الخطوط المطلوبة مسبقًا. لا حاجة لإضافة أصول إضافية في تطبيقك.
+---
 
-## الاستخدام
+## أمثلة الاستخدام
 
-### عرض آية واحدة
+### 1. عرض المصحف الكامل (604 صفحات من اليمين إلى اليسار)
 
 ```dart
 import 'package:flutter/material.dart';
 import 'package:qcf_quran/qcf_quran.dart';
 
-class SingleVerseDemo extends StatelessWidget {
-  const SingleVerseDemo({super.key});
+class MushafPage extends StatelessWidget {
+  const MushafPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Directionality(
-      textDirection: TextDirection.rtl,
-      child: QcfVerse(
-        surahNumber: 1, // الفاتحة
-        verseNumber: 1,
+    return Scaffold(
+      body: PageviewQuran(
+        initialPageNumber: 1,
+        autoFit: true, // ملاءمة تلقائية بدون ScreenUtil
+        theme: QcfThemeData.fromBrightness(Theme.of(context).brightness),
+        onPageChanged: (page) => debugPrint('الصفحة الحالية: $page'),
       ),
     );
   }
 }
 ```
 
-### المصحف مع التمرير بين الصفحات
+### 2. استخدام `QcfController` للتنقل وتظليل الآيات
 
 ```dart
-MaterialApp(
-  home: Scaffold(
-    body: PageviewQuran(
-      initialPageNumber: 1,
-      onPageChanged: (page) {
-        // التعامل مع تغيّر الصفحة (1..604)
-      },
-    ),
-  ),
-);
+final controller = QcfController(initialPage: 1);
+
+controller.jumpToSurah(18);
+controller.jumpToVerse(2, 255, highlight: true);
+controller.setTheme(QcfThemeData.dark());
 ```
 
-#### المصحف مع التمرير (Responsive باستخدام ScreenUtil)
+### 3. عرض آية واحدة (`QcfVerse`) أو نطاق آيات (`QcfVerses`)
 
 ```dart
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:qcf_quran/qcf_quran.dart';
+QcfVerse(surahNumber: 2, verseNumber: 255, theme: QcfThemeData.sepia())
 
-// داخل build (تأكد من تهيئة ScreenUtil)
-PageviewQuran(
-  initialPageNumber: 1,
-
-  ///sp for responsiveness
-  sp: 1.sp,
-
-  ///h for responsiveness
-  h: 1.h,
-  textColor: Colors.black,
-  onLongPress: (surah, verse) {
-    print("Long Pressed on verse $surah:$verse");
-  },
-  onLongPressUp: (surah, verse) {
-    print("Long Press Up on verse $surah:$verse");
-  },
-  onLongPressCancel: (surah, verse) {
-    print("Long Press Cancel on verse $surah:$verse");
-  },
-  onLongPressDown: (surah, verse, details) {
-    print(
-        "Long Press Down on verse $surah:$verse @ ${details.globalPosition}");
-  },
-),
+QcfVerses(surahNumber: 18, firstVerse: 1, lastVerse: 10, theme: QcfThemeData.dark())
 ```
 
-## لقطات شاشة
+### 4. البحث في القرآن الكريم
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/m4hmoud-atef/qcf_quran/main/assets/Screenshot_1756290211.png" alt="عرض صفحة المصحف" width="48%">
-  <img src="https://raw.githubusercontent.com/m4hmoud-atef/qcf_quran/main/assets/Screenshot_1756290218.png" alt="البحث وعرض الآية" width="48%">
-</p>
-
-## ملاحظات
-
-- الخطوط مخصصة لكل صفحة. استخدم دائمًا عائلة خط الصفحة (يتم ذلك داخليًا في `QcfVerse` و`PageviewQuran`).
-- اتجاه العرض من اليمين إلى اليسار.
-- لأفضل استجابة وتنسيق، استخدم `flutter_screenutil`، ومرّر `sp` و`h` إلى `PageviewQuran` (مثلًا: `sp: 1.sp`, `h: 1.h`) بعد تهيئة ScreenUtil في تطبيقك.
-
-## خطوط QCF
-
-- تحتوي الحزمة على 604 ملف خط من نوع WOFF، لكل صفحة عائلة خط باسم `QCF_P001` … `QCF_P604`.
-- الرموز المتعلقة بالآيات (مثل البسملة وعلامات نهاية الآية) متوفرة عبر عائلة `QCF_BSML`.
-- يقوم الودجتان `QcfVerse` و`PageviewQuran` باختيار وتطبيق عائلة الخط المطابقة للصفحة تلقائيًا؛ لا حاجة لاختيارها يدويًا.
-- تجنّب خلط خطوط صفحات مختلفة. استخدام عائلة الصفحة يضمن مطابقة التراكيب ومواضع الحروف للمصحف المعتمد.
-
-## مرجع فيديو
-
-فيديو توضيحي: https://www.youtube.com/watch?v=s_6cvcFVP54
-
-## 📜 الترخيص والشكر
-
-> **تنبيه**: هذه الحزمة والخطوط المدمجة معها **ليست للاستخدام التجاري**.
-
-- **الكود**: ترخيص MIT.
-- **الخطوط**: **مجمع الملك فهد لطباعة المصحف الشريف (KFGQPC)**. يُرجى الالتزام بشروطهم عند توزيع التطبيقات.
-- **البيانات**: مصادر البيانات في `lib/src/data/`.
+```dart
+final results = searchWords(normalise('الرَّحْمٰن'));
+```
 
 ---
 
-## 📞 للتواصل
+## الترخيص والحقوق
 
-- **مطور الحزمة (محمود عاطف)**: [GitHub (@m4hmoud-atef)](https://github.com/m4hmoud-atef)
-- **مطور الخطوط**: ديسكورد `ayman24x7`
+> **تنبيه**: الخطوط المرفقة **ليست للاستخدام التجاري** (راجع [FONT_LICENSE.md](FONT_LICENSE.md)).
+
+- **الكود البرمجي**: رخصة MIT — محمود عاطف ([@m4hmoud-atef](https://github.com/m4hmoud-atef)).
+- **الخطوط**: مجمع الملك فهد لطباعة المصحف الشريف (KFGQPC).

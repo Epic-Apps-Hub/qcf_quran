@@ -1,3 +1,8 @@
+## 0.1.1
+
+- Docs: Add matching package hero banner & logo creatives, overhauled `README.md` & `README.ar.md`, `doc/COOKBOOK.md`, `doc/AI_PROMPTS.md`, and `llms-full.txt`.
+- Chore: Fix all `example/lib/` analyzer infos, add `.pubignore`, and expand tests covering `QcfController` and toggleable `autoFit`.
+
 ## 0.1.0
 
 - Feat: Add toggleable `autoFit` mode on `QcfPage` and `PageviewQuran` (`autoFit: true` scales cleanly via `FittedBox` without `flutter_screenutil`; `autoFit: false` default preserves classic `sp`/`h` behavior).

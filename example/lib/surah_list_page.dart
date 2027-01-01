@@ -27,7 +27,10 @@ class SurahListPage extends StatelessWidget {
               backgroundColor: Colors.blue.shade100,
               child: Text(
                 surahId.toString(),
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
             title: Row(
@@ -39,7 +42,8 @@ class SurahListPage extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    fontFamily: 'traditional_arabic', // Optional: if traditional arabic font is available
+                    fontFamily:
+                        'traditional_arabic', // Optional: if traditional arabic font is available
                   ),
                 ),
               ],
@@ -49,7 +53,8 @@ class SurahListPage extends StatelessWidget {
               final pageNumber = getPageNumber(surahId, 1);
               Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (context) => QuranHomePage(initialPageNumber: pageNumber),
+                  builder:
+                      (context) => QuranHomePage(initialPageNumber: pageNumber),
                 ),
               );
             },

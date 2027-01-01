@@ -24,39 +24,34 @@ class MyApp extends StatelessWidget {
       enableScaleText: () => false,
       minTextAdapt: true,
       designSize: const Size(392.72727272727275, 800.7272727272727),
-      
+
       builder: (context, c) {
         return MediaQuery(
           data: MediaQuery.of(
             context,
           ).copyWith(textScaler: TextScaler.linear(1)),
-          child: Platform.isIOS
-              ? CupertinoApp(
-                  title: 'Quran qcf Demo',
-                  localizationsDelegates: const [
-                    GlobalMaterialLocalizations.delegate,
-                    GlobalWidgetsLocalizations.delegate,
-                    GlobalCupertinoLocalizations.delegate,
-                  ],
-                  supportedLocales: const [
-                    Locale('ar'),
-                    Locale('en'),
-                  ],
-                  home: const MyHomePage(),
-                )
-              : MaterialApp(
-                  title: 'Quran qcf Demo',
-                  localizationsDelegates: const [
-                    GlobalMaterialLocalizations.delegate,
-                    GlobalWidgetsLocalizations.delegate,
-                    GlobalCupertinoLocalizations.delegate,
-                  ],
-                  supportedLocales: const [
-                    Locale('ar'),
-                    Locale('en'),
-                  ],
-                  home: const MyHomePage(),
-                ),
+          child:
+              Platform.isIOS
+                  ? CupertinoApp(
+                    title: 'Quran qcf Demo',
+                    localizationsDelegates: const [
+                      GlobalMaterialLocalizations.delegate,
+                      GlobalWidgetsLocalizations.delegate,
+                      GlobalCupertinoLocalizations.delegate,
+                    ],
+                    supportedLocales: const [Locale('ar'), Locale('en')],
+                    home: const MyHomePage(),
+                  )
+                  : MaterialApp(
+                    title: 'Quran qcf Demo',
+                    localizationsDelegates: const [
+                      GlobalMaterialLocalizations.delegate,
+                      GlobalWidgetsLocalizations.delegate,
+                      GlobalCupertinoLocalizations.delegate,
+                    ],
+                    supportedLocales: const [Locale('ar'), Locale('en')],
+                    home: const MyHomePage(),
+                  ),
         );
       },
     );
@@ -105,16 +100,22 @@ class MyHomePage extends StatelessWidget {
             const SizedBox(height: 12),
 
             ElevatedButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (context) => const QuranHomePage()),
-              ),
+              onPressed:
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const QuranHomePage(),
+                    ),
+                  ),
               child: const Text(' Quran Home Page'),
             ),
             const SizedBox(height: 12),
             ElevatedButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (context) => const SurahListPage()),
-              ),
+              onPressed:
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const SurahListPage(),
+                    ),
+                  ),
               child: const Text('📖 Surah List'),
             ),
 
@@ -146,11 +147,12 @@ class MyHomePage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             ElevatedButton(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) => const QcfVersesExamplePage(),
-                ),
-              ),
+              onPressed:
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const QcfVersesExamplePage(),
+                    ),
+                  ),
               child: const Text('📖 View QcfVerses Examples'),
             ),
             const SizedBox(height: 12),

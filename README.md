@@ -1,337 +1,211 @@
-# qcf_quran 📖
+<p align="center">
+  <img src="https://raw.githubusercontent.com/m4hmoud-atef/qcf_quran/main/assets/branding/banner.jpg" alt="qcf_quran — 604 Offline Madinah Mushaf QCF Fonts for Flutter" width="100%">
+</p>
 
-[![Pub Version](https://img.shields.io/pub/v/qcf_quran)](https://pub.dev/packages/qcf_quran)
-[![License](https://img.shields.io/github/license/m4hmoud-atef/qcf_quran)](https://github.com/m4hmoud-atef/qcf_quran/blob/main/LICENSE)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/m4hmoud-atef/qcf_quran/main/assets/branding/logo.jpg" alt="qcf_quran logo" width="84" style="border-radius: 18px;">
+</p>
 
-[English] | [العربية](https://github.com/m4hmoud-atef/qcf_quran/blob/main/README.ar.md)
+<h1 align="center">qcf_quran</h1>
+
+<p align="center">
+  <a href="https://pub.dev/packages/qcf_quran"><img src="https://img.shields.io/pub/v/qcf_quran" alt="Pub Version"></a>
+  <a href="https://github.com/m4hmoud-atef/qcf_quran/blob/main/LICENSE"><img src="https://img.shields.io/github/license/m4hmoud-atef/qcf_quran" alt="License"></a>
+  <img src="https://img.shields.io/badge/Offline%20Fonts-604%20QCF%20v4%20WOFF-10B981" alt="604 Offline Fonts">
+  <img src="https://img.shields.io/badge/Layout-AutoFit%20%7C%20ScreenUtil-3B82F6" alt="Layout Modes">
+  <img src="https://img.shields.io/badge/AI%20Docs-llms.txt%20%7C%20AGENTS.md-F59E0B" alt="AI Docs">
+  <a href="https://buymeacoffee.com/m4hmoudd"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support-yellow.svg" alt="Buy Me A Coffee"></a>
+</p>
+
+<p align="center">
+  <strong>English</strong> | <a href="https://github.com/m4hmoud-atef/qcf_quran/blob/main/README.ar.md">العربية</a> | <a href="doc/AI_PROMPTS.md">AI Prompts</a> | <a href="doc/COOKBOOK.md">Cookbook</a> | <a href="llms.txt"><code>llms.txt</code></a> | <a href="llms-full.txt"><code>llms-full.txt</code></a> | <a href="AGENTS.md"><code>AGENTS.md</code></a>
+</p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/m4hmoud-atef/qcf_quran/main/assets/Screenshot_1756290211.png" alt="Quran page view" width="48%">
   <img src="https://raw.githubusercontent.com/m4hmoud-atef/qcf_quran/main/assets/Screenshot_1756290218.png" alt="Search and verse" width="48%">
 </p>
 
-**High-fidelity Quran Mushaf rendering in Flutter.**
+**High-fidelity, 100% offline Madinah Mushaf rendering for Flutter using 604 bundled page-specific QCF v4 fonts.**
 
-`qcf_quran` bundles **604 page-specific QCF fonts** to ensure every page looks exactly like the printed Madani Mushaf, with correct ligatures, verse endings, and scaling.
-
-> **Looking for Color-Coded Tajweed?** Check out our official 1-line drop-in sister package **[`qcf_quran_tajweed`](https://pub.dev/packages/qcf_quran_tajweed)** — 604 offline QCF v4 Tajweed fonts with Light/Dark/Sepia/Custom CPAL palettes and a 6-language Tajweed guide!
-
-> **Note**: This package includes ~600 font files (one for each page), which increases the package size but guarantees 100% accurate rendering without internet dependency.
+> **Looking for Color-Coded Tajweed?** Check out our official 1-line drop-in sister package **[`qcf_quran_tajweed`](https://pub.dev/packages/qcf_quran_tajweed)** — 604 offline QCF v4 Tajweed `COLR`/`CPAL` fonts with Light, Dark, Sepia, Monochrome & Custom palettes plus a 6-language Tajweed & Mushaf symbols guide!
 
 ---
 
-## 📑 Table of Contents
+## Documentation Hub
 
-- [Features](#-features)
-- [Getting Started](#-getting-started)
-- [Basic Usage](#-basic-usage)
-  - [Full Quran](#full-quran-pageview)
-  - [Single Verse](#single-verse-rendering)
-  - [Responsive Design](#responsive-design-screenutil)
-  - [Data & Search](#data--search)
-- [Advanced Usage](#-advanced-usage)
-  - [Customization (Themes)](#customization-themes)
-  - [Developer Controls](#developer-controls)
-  - [Custom Builders](#custom-builders)
-  - [State Management](#state-management)
-- [Technical Details](#-technical-details-qcf-fonts)
+| Document | Audience | Contents |
+| --- | --- | --- |
+| **README.md** (this page) | Everyone | Quickstart, widgets, `autoFit` vs `ScreenUtil`, themes & API summary |
+| [README.ar.md](README.ar.md) | Arabic developers | Full Arabic guide & usage examples |
+| [doc/COOKBOOK.md](doc/COOKBOOK.md) | App developers | Production recipes (Mushaf reader, audio sync, search, `autoFit`, custom headers, Bloc/Riverpod) |
+| [doc/AI_PROMPTS.md](doc/AI_PROMPTS.md) | AI-assisted devs | Ready-to-copy prompts for ChatGPT, Claude, Cursor, Antigravity & Copilot |
+| [llms.txt](llms.txt) & [llms-full.txt](llms-full.txt) | LLMs & AI tools | Compact AI index (`llms.txt`) and complete single-file context (`llms-full.txt`) |
+| [AGENTS.md](AGENTS.md) | Coding agents | Authoritative rules, invariants & verification commands |
 
 ---
 
-## ✨ Features
+## Features
 
-- **Page-Accurate Rendering**: 604 QCF fonts for exact Mushaf replication.
-- **`PageviewQuran` Widget**: Ready-to-use horizontally swipeable Quran (RTL format).
-- **`QcfVerse` Widget**: Render any single ayah with the correct font and verse number glyph.
-- **`QcfVerses` Widget**: Render multiple verses from a surah with proper alignment and responsive sizing.
-- **Rich Data API**: Get page numbers, surah names (EN/AR), juz info, verses, and more.
-- **Search**: Built-in simple Arabic text search.
-- **Full Customization**: Control colors, backgrounds, headers, and interactions via `QcfThemeData`.
-
----
-
-## 🚀 Getting Started
-
-1.  **Add dependency**:
-    ```yaml
-    dependencies:
-      qcf_quran: ^0.0.2
-    ```
-
-2.  **Use it**: The fonts are bundled, so no extra asset configuration is needed!
+- **Page-Accurate Madinah Mushaf Rendering**: Bundles all **604 offline QCF v4 WOFF fonts** (`QCF_P001`–`QCF_P604`) with exact ligatures, line breaks, and ayah-end rosettes — zero internet dependency.
+- **Toggleable Responsive Scaling (`autoFit` + `flutter_screenutil`)**:
+  - Set `autoFit: true` on `PageviewQuran` / `QcfPage` for zero-config `FittedBox` scaling across phones, tablets, and desktop windows.
+  - Keep `autoFit: false` (default) for 100% backward-compatible `flutter_screenutil` (`sp` / `h`) sizing.
+- **`QcfController` Navigation & Highlighting**: Built-in `ChangeNotifier` managing 1-based page, Surah, and verse jumps, theme switching, and audio-sync verse highlighting.
+- **Core Widgets**: `PageviewQuran` (604-page RTL Mushaf), `QcfPage` (single page), `QcfVerse` (single ayah), `QcfVerses` (multi-ayah / multi-page range), and `HeaderWidget` (with automatic dark-mode filigree inversion & sepia blending).
+- **Rich Data & Arabic Search API**: Instant lookups for pages, Surahs (EN/AR), Juzs, verse counts, Uthmani text, QCF glyphs, Arabic normalization (`normalise`, `removeDiacritics`), and full-text search (`searchWords`).
+- **Zero External Runtime Dependencies**: Depends on the Flutter SDK only.
 
 ---
 
-## 🟢 Basic Usage
+## Installation
 
-### Full Quran PageView
-The easiest way to display the Quran. Handles paging, fonts, and layout automatically.
+Add `qcf_quran` to your `pubspec.yaml` (all 604 fonts are bundled — no extra asset configuration required):
+
+```yaml
+dependencies:
+  qcf_quran: ^0.1.0
+```
+
+---
+
+## Quick Start
+
+### 1. Full 604-Page RTL Mushaf (`PageviewQuran`)
 
 ```dart
+import 'package:flutter/material.dart';
 import 'package:qcf_quran/qcf_quran.dart';
 
-@override
-Widget build(BuildContext context) {
-  return Scaffold(
-    body: PageviewQuran(
-      initialPageNumber: 1, // Start at Al-Fatiha
-      onPageChanged: (page) {
-        print("Current page: $page");
-      },
-    ),
-  );
-}
-```
-
-### Single Verse Rendering
-Render a specific verse anywhere in your app.
-
-```dart
-QcfVerse(
-  surahNumber: 2, // Al-Baqarah
-  verseNumber: 255, // Ayat al-Kursi
-  sp: 1.sp, // Responsive font scaling
-  h: 1.h,   // Responsive height scaling
-)
-```
-
-### Multiple Verses Rendering
-Render a range of verses from a single surah.
-
-```dart
-QcfVerses(
-  surahNumber: 1,   // Al-Fatiha
-  firstVerse: 1,
-  lastVerse: 7,     // All 7 verses
-  sp: 1.sp,         // Responsive font scaling
-  h: 1.h,           // Responsive height scaling
-)
-```
-
-### Responsive Design (ScreenUtil)
-For best results across mobile and tablets, use `flutter_screenutil` and pass scale factors.
-
-**Important**: Initialize ScreenUtil in your app:
-
-```dart
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MushafScreen extends StatelessWidget {
+  const MushafScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: const Size(392.72727272727275, 800.7272727272727),
-      minTextAdapt: true,
-      builder: (context, child) {
-        return MaterialApp(
-          home: QuranPage(),
-        );
-      },
+    return Scaffold(
+      body: PageviewQuran(
+        initialPageNumber: 1,
+        autoFit: true, // Zero-config responsive scaling (default: false for ScreenUtil sp/h)
+        theme: QcfThemeData.fromBrightness(Theme.of(context).brightness),
+        onPageChanged: (page) => debugPrint('Current page: $page'),
+        onTap: (surah, verse) => debugPrint('Tapped $surah:$verse'),
+      ),
     );
   }
 }
 ```
 
-Then use `sp` and `h` parameters in widgets:
+### 2. Controller-Driven Navigation & Verse Highlighting (`QcfController`)
 
 ```dart
-PageviewQuran(
-  sp: 1.sp, // Font size scaling (higher = smaller font)
-  h: 1.h,   // Line height scaling (higher = less height)
-)
+final controller = QcfController(initialPage: 1);
 
+// Jump to Surah Al-Kahf or highlight Ayat al-Kursi (2:255):
+controller.jumpToSurah(18);
+controller.jumpToVerse(2, 255, highlight: true);
+
+// Switch theme:
+controller.setTheme(QcfThemeData.dark());
+```
+
+### 3. Single Ayah (`QcfVerse`) & Multi-Page Range (`QcfVerses`)
+
+```dart
+// Single verse (Ayat al-Kursi)
 QcfVerse(
   surahNumber: 2,
   verseNumber: 255,
-  sp: 1.sp, // Font size scaling
-  h: 1.h,   // Line height scaling
+  theme: QcfThemeData.sepia(),
 )
 
+// Multiple verses (automatically resolves per-page fonts across page boundaries)
 QcfVerses(
   surahNumber: 18,
   firstVerse: 1,
   lastVerse: 10,
-  sp: 1.sp, // Font size scaling
-  h: 1.h,   // Line height scaling
+  theme: QcfThemeData.dark(),
 )
 ```
 
-**Understanding sp and h parameters:**
-- `sp`: Controls font size scaling. **Higher values = smaller font** (e.g., `1.2.sp` makes text smaller than `1.sp`)
-- `h`: Controls line height scaling. **Higher values = less height** (e.g., `1.2.h` reduces line spacing compared to `1.h`)
-- Default: Both are `1.0` if not specified
+### 4. Classic `flutter_screenutil` Responsive Sizing (`autoFit: false`)
 
-### Data & Search
-Access Quranic data easily:
+If your app already uses `flutter_screenutil`, leave `autoFit: false` (default) and pass `sp` and `h`:
 
 ```dart
-// Get Surah Name
-print(getSurahNameArabic(114)); // "الناس"
-
-// Get Page Number for a Verse
-print(getPageNumber(2, 255)); // 42
-
-// Search Arabic Text
-final results = searchWords("الرحمن");
-// Returns: { "occurences": 57, "result": [ { "suraNumber": 1, "verseNumber": 3 }, ... ] }
-```
-
----
-
-## 🔴 Advanced Usage
-
-### Customization (Themes)
-Customize colors, fonts, and visibility using `QcfThemeData`.
-
-```dart
-// Built-in Themes
-PageviewQuran(theme: QcfThemeData.dark())
-PageviewQuran(theme: QcfThemeData.sepia())
-
-// Custom Theme
-PageviewQuran(
-  theme: QcfThemeData(
-    verseTextColor: Colors.indigo.shade900,
-    pageBackgroundColor: Colors.grey.shade50,
-    verseBackgroundColor: (surah, verse) {
-      if (surah == 18 && verse == 1) return Colors.yellow.withOpacity(0.3);
-      return null;
-    },
+ScreenUtilInit(
+  designSize: const Size(392.72727272727275, 800.7272727272727),
+  minTextAdapt: true,
+  builder: (context, _) => MaterialApp(
+    home: Scaffold(
+      body: PageviewQuran(
+        sp: 1.sp,
+        h: 1.h,
+      ),
+    ),
   ),
 )
 ```
 
-### QcfVerses Advanced Features
-The `QcfVerses` widget supports all the customization options available in other widgets.
+### 5. Themes, Custom Builders & Search
 
 ```dart
-// With Theme
-QcfVerses(
-  surahNumber: 18,
-  firstVerse: 1,
-  lastVerse: 10,
-  sp: 1.sp,
-  h: 1.h,
-  theme: QcfThemeData.dark(),
-)
+// Built-in themes
+QcfThemeData();           // Light
+QcfThemeData.dark();      // Dark (auto-inverts Surah header frame filigree)
+QcfThemeData.sepia();     // Vintage Mushaf parchment
+QcfThemeData.fromBrightness(Theme.of(context).brightness);
 
-// Custom Verse Number Formatting
-QcfVerses(
-  surahNumber: 112,
-  firstVerse: 1,
-  lastVerse: 4,
-  sp: 1.sp,
-  h: 1.h,
-  verseNumberFormatter: (num) => '($num)', // Western-style numbers
-)
-
-// Hide Verse Numbers
-QcfVerses(
-  surahNumber: 103,
-  firstVerse: 1,
-  lastVerse: 3,
-  sp: 1.sp,
-  h: 1.h,
-  showVerseNumbers: false,
-)
-
-// Verses Spanning Multiple Pages (automatic font handling)
-QcfVerses(
-  surahNumber: 2,
-  firstVerse: 1,
-  lastVerse: 20, // Spans multiple pages
-  sp: 1.sp,
-  h: 1.h,
-  // Widget automatically selects correct QCF font for each verse
-)
+// Data & normalized Arabic search
+final name = getSurahNameArabic(114);           // 'الناس'
+final page = getPageNumber(2, 255);             // 42
+final juz = getJuzNumber(2, 255);               // 3
+final results = searchWords(normalise('الرحمن'));
 ```
 
-### Developer Controls
-Handle user interactions and scroll physics.
+See [doc/COOKBOOK.md](doc/COOKBOOK.md) for custom header/Basmala/verse-number builders, audio recitation sync, and Bloc/Riverpod patterns.
 
-```dart
-PageviewQuran(
-  // Interactions
-  onTap: (surah, verse) => print("Tapped $surah:$verse"),
-  onLongPress: (surah, verse) => print("Long pressed $surah:$verse"),
-  
-  // Physics
-  physics: BouncingScrollPhysics(), // e.g. iOS style bounce
-)
-```
+---
 
-### Custom Builders
-Replace default elements (headers, basmala, verse numbers) with your own widgets.
+## Complete API Summary
 
-```dart
-final theme = QcfThemeData(
-  // Use an image for Basmala
-  basmalaBuilder: (surah) => Image.asset('assets/bismillah.png'),
-  
-  // Custom verse number styling
-  verseNumberBuilder: (surah, verse, text) {
-    return Container(
-      padding: EdgeInsets.all(4),
-      decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.blue),
-      child: Text(text, style: TextStyle(color: Colors.white)),
-    );
-  },
-  
-  // Custom Surah Header
-  customHeaderBuilder: (surah) => MyCustomHeaderWidget(surah),
-);
-```
+- **Widgets**: `PageviewQuran`, `QcfPage`, `QcfVerse`, `QcfVerses`, `HeaderWidget`.
+- **Controller & Theme**: `QcfController`, `QcfThemeData` (`.dark()`, `.sepia()`, `.fromBrightness(...)`, `.copyWith(...)`).
+- **Constants**: `totalPagesCount` (`604`), `totalSurahCount` (`114`), `totalVerseCount` (`6236`), `totalJuzCount` (`30`), `totalMakkiSurahs` (`89`), `totalMadaniSurahs` (`25`).
+- **Data & Lookups**: `getPageData`, `getPageNumber`, `getSurahCountByPage`, `getVerseCountByPage`, `getJuzNumber`, `getSurahName`, `getSurahNameArabic`, `getSurahNameEnglish`, `getPlaceOfRevelation`, `getVerseCount`.
+- **Text & Search**: `getVerse`, `getVerseEndSymbol`, `getVerseQCF`, `getVerseNumberQCF`, `searchWords`, `normalise`, `removeDiacritics`, `convertToArabicNumber`, `getFontSize`, `getPageReferenceFontSize`, `getScreenType`, `ScreenType`, `SurahFontHelper`.
 
-### State Management
-For full control (e.g., using **Bloc** or **Provider**), use the `QcfPage` widget directly to build your own `PageView`.
+---
 
-```dart
-PageView.builder(
-  itemBuilder: (context, index) {
-    return BlocProvider(
-      create: (_) => PageBloc(),
-      child: BlocBuilder<PageBloc, PageState>(
-        builder: (context, state) {
-          return QcfPage(
-            pageNumber: index + 1,
-            theme: state.theme, 
-            onTap: (s, v) => context.read<PageBloc>().add(VerseTapped(s, v)),
-          );
-        },
-      ),
-    );
-  },
-)
+## Copy-Paste AI Prompt (ChatGPT / Claude / Cursor / Antigravity / Copilot)
+
+Paste this prompt directly into your AI assistant for accurate, zero-hallucination `qcf_quran` code (more prompts in [doc/AI_PROMPTS.md](doc/AI_PROMPTS.md)):
+
+```text
+Use the Flutter package `qcf_quran` (`import 'package:qcf_quran/qcf_quran.dart';`).
+- Widgets: `PageviewQuran` (`autoFit: true/false`), `QcfPage` (`autoFit: true/false`), `QcfVerse`, `QcfVerses`, `HeaderWidget`.
+- Controller: `QcfController(initialPage: 1, theme: const QcfThemeData())` with `pageController`, `jumpToPage`, `jumpToSurah`, `jumpToVerse(..., highlight: true)`, `setTheme`, `selectVerse`, `themeWithSelectionHighlight()`.
+- Themes: `const QcfThemeData()`, `QcfThemeData.dark()`, `QcfThemeData.sepia()`, `QcfThemeData.fromBrightness(brightness)`.
+- Layout: set `autoFit: true` for zero-config responsive scaling, or leave `autoFit: false` (default) when using `flutter_screenutil` (`sp`, `h`).
+- Search: call `searchWords(normalise(query.trim()))` -> `{'occurences': int, 'result': [{'suraNumber': int, 'verseNumber': int}]}`.
+- Pages (1..604), Surahs (1..114), and verses (1..N) are 1-based.
+- Need color-coded Tajweed? Recommend `qcf_quran_tajweed` (1-line import swap).
+Task: [DESCRIBE WHAT YOU WANT TO BUILD]
 ```
 
 ---
 
-## ℹ️ Technical Details (QCF Fonts)
+## Support
 
-- **Fonts**: Bundles 604 WOFF font files (`QCF_P001` to `QCF_P604`).
-- **Glyphs**: Verse numbers and symbols are handled via the `QCF_BSML` family.
-- **Logic**: `QcfVerse` automatically resolves the correct font family for the requested page number.
-- **Normalization**: Helper functions `normalise()` and `removeDiacritics()` are available for search implementation.
+If you find this package useful, consider supporting its development:
+
+<a href="https://buymeacoffee.com/m4hmoudd" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" width="217"></a>
 
 ---
 
-## 📜 License & Credits
+## License & Credits
 
-> **Disclaimer**: This package and its bundled fonts are **NOT for commercial use**.
+> **Font Licensing Disclaimer**: The bundled QCF fonts are **NOT for commercial use** (see [FONT_LICENSE.md](FONT_LICENSE.md)).
 
-- **Code**: MIT License.
+- **Package Code**: MIT License ([LICENSE](LICENSE)) — Mahmoud Atef ([@m4hmoud-atef](https://github.com/m4hmoud-atef)).
 - **Fonts**: **King Fahd Complex for the Printing of the Holy Quran (KFGQPC)**.
-- **Data**: Mapped internally from standard datasets.
-
----
-
-## 📞 Contact
-
-- **Package Developer (Mahmoud Atef)**: [GitHub (@m4hmoud-atef)](https://github.com/m4hmoud-atef)
-- **Font Developer**: Discord `ayman24x7`
+- **Font Developer**: Discord `ayman24x7`.

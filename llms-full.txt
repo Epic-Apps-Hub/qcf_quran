@@ -1,0 +1,25 @@
+# qcf_quran — Complete Single-File AI Context (`llms-full.txt`)
+
+> Self-contained specification for LLMs and AI coding assistants using `qcf_quran` (v0.1.0, 604 offline Madinah Mushaf QCF v4 WOFF fonts for Flutter). For color-coded Tajweed, use the 1-line drop-in sister package `qcf_quran_tajweed` (https://pub.dev/packages/qcf_quran_tajweed).
+
+## Package Identity
+- Package: `qcf_quran` | Import: `import 'package:qcf_quran/qcf_quran.dart';`
+- SDK: `>=3.7.0 <4.0.0` | Dependencies: `flutter` only
+- Bundled Fonts: `QCF_P001`..`QCF_P604`, `surahname`, `versenumber`, `QCF_BSML`
+
+## Exact Public API
+- `PageviewQuran({int initialPageNumber = 1, PageController? controller, ValueChanged<int>? onPageChanged, double? fontSize, double sp = 1, double h = 1, QcfThemeData? theme, Color textColor, Color pageBackgroundColor, Color? Function(int, int)? verseBackgroundColor, onTap, onLongPress, onLongPressUp, onLongPressCancel, onLongPressDown, ScrollPhysics? physics, bool autoFit = false})`
+- `QcfPage({required int pageNumber, QcfThemeData theme = const QcfThemeData(), double? fontSize, double sp = 1.0, double h = 1.0, onTap, onLongPress, onLongPressUp, onLongPressCancel, onLongPressDown, verseBackgroundColor, bool autoFit = false})`
+- `QcfVerse({required int surahNumber, required int verseNumber, double? fontSize, QcfThemeData? theme, Color textColor, Color backgroundColor, onLongPress, onLongPressUp, onLongPressCancel, onLongPressDown, double sp = 1, double h = 1})`
+- `QcfVerses({required int surahNumber, required int firstVerse, required int lastVerse, QcfThemeData? theme, TextAlign textAlign = TextAlign.center, bool showVerseNumbers = true, String Function(int)? verseNumberFormatter, double sp = 1.0, double h = 1.0, double? fontSize})`
+- `HeaderWidget({required int suraNumber, QcfThemeData? theme, bool useReferenceSize = false})`
+- `QcfController({int initialPage = 1, QcfThemeData? theme})` -> `pageController`, `currentPage`, `theme`, `selectedVerse`, `onPageChanged`, `jumpToPage`, `jumpToSurah`, `jumpToVerse`, `setTheme`, `selectVerse`, `themeWithSelectionHighlight`
+- `QcfThemeData` -> `const QcfThemeData()`, `QcfThemeData.dark()`, `QcfThemeData.sepia()`, `QcfThemeData.fromBrightness(Brightness)`, `copyWith(...)`
+- Constants: `totalPagesCount` (604), `totalSurahCount` (114), `totalVerseCount` (6236), `totalJuzCount` (30), `totalMakkiSurahs` (89), `totalMadaniSurahs` (25)
+- Helpers: `getPageData(p)`, `getPageNumber(s, v)`, `getSurahCountByPage(p)`, `getVerseCountByPage(p)`, `getJuzNumber(s, v)`, `getSurahName(s)`, `getSurahNameArabic(s)`, `getSurahNameEnglish(s)`, `getPlaceOfRevelation(s)`, `getVerseCount(s)`, `getVerse(s, v, {verseEndSymbol})`, `getVerseEndSymbol(v, {arabicNumeral})`, `getVerseQCF(s, v, {verseEndSymbol})`, `getVerseNumberQCF(s, v)`, `searchWords(words)`, `normalise(input)`, `removeDiacritics(input)`, `convertToArabicNumber(number)`, `getFontSize(p, context)`, `getPageReferenceFontSize(p)`, `getScreenType(context)`, `SurahFontHelper`
+
+## Key Rules
+1. All page (`1..604`), surah (`1..114`), and verse (`1..N`) numbers are 1-based.
+2. `autoFit: true` scales via `FittedBox` without `flutter_screenutil`; `autoFit: false` (default) preserves classic `sp`/`h` behavior.
+3. `HeaderWidget` automatically adapts `assets/mainframe.png` for dark and sepia backgrounds.
+4. Always normalize user search text with `normalise(query)` before calling `searchWords(...)`.
