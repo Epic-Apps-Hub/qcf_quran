@@ -6,6 +6,7 @@ import 'package:example/qcf_verses_example_page.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:qcf_quran/qcf_quran.dart';
 
 void main() async {
@@ -30,8 +31,32 @@ class MyApp extends StatelessWidget {
             context,
           ).copyWith(textScaler: TextScaler.linear(1)),
           child: Platform.isIOS
-              ? CupertinoApp(title: 'Quran qcf Demo', home: const MyHomePage())
-              : MaterialApp(title: 'Quran qcf Demo', home: const MyHomePage()),
+              ? CupertinoApp(
+                  title: 'Quran qcf Demo',
+                  localizationsDelegates: const [
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
+                  ],
+                  supportedLocales: const [
+                    Locale('ar'),
+                    Locale('en'),
+                  ],
+                  home: const MyHomePage(),
+                )
+              : MaterialApp(
+                  title: 'Quran qcf Demo',
+                  localizationsDelegates: const [
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
+                  ],
+                  supportedLocales: const [
+                    Locale('ar'),
+                    Locale('en'),
+                  ],
+                  home: const MyHomePage(),
+                ),
         );
       },
     );
